@@ -1,0 +1,1157 @@
+﻿<UserControl x:Class="French.CCF"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:conv="clr-namespace:System.Windows.Controls;assembly=PresentationFramework"
+             xmlns:local="clr-namespace:French"
+             mc:Ignorable="d" 
+             d:DesignHeight="800" d:DesignWidth="1200"
+             FontFamily="SF Pro">
+
+    <UserControl.Resources>
+
+        <!-- Add these templates for ComboBox -->
+        <ControlTemplate x:Key="ComboBoxToggleButtonTemplate" TargetType="ToggleButton">
+            <Border x:Name="Border" 
+                    Background="White"
+                    BorderBrush="#DDD"
+                    BorderThickness="1"
+                    CornerRadius="14">
+                <Grid>
+                    <Path x:Name="Arrow"
+                          Data="M 0 0 L 4 4 L 8 0 Z"
+                          Fill="#666"
+                          HorizontalAlignment="Right"
+                          VerticalAlignment="Center"
+                          Margin="0,0,10,0"/>
+                </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Border" Property="BorderBrush" Value="#b46a77"/>
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="Arrow" Property="RenderTransform">
+                        <Setter.Value>
+                            <RotateTransform Angle="180"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <ControlTemplate x:Key="ComboBoxTextBoxTemplate" TargetType="TextBox">
+            <Border x:Name="PART_ContentHost" Focusable="False" />
+        </ControlTemplate>
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="#4D0413"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#4D0413"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#F0E6EA"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E0D6DA"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ContentTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="MinHeight" Value="70" />
+
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Background" Value="#f5f5f5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                        BorderBrush="{TemplateBinding BorderBrush}" 
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}"
+                        CornerRadius="5">
+                            <!-- Rounded corners here -->
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  Margin="0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="NumericContentTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="MinHeight" Value="30" />
+
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Background" Value="#f5f5f5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                BorderBrush="{TemplateBinding BorderBrush}" 
+                BorderThickness="{TemplateBinding BorderThickness}"
+                Padding="{TemplateBinding Padding}"
+                CornerRadius="5">
+                            <!-- Rounded corners here -->
+                            <ScrollViewer x:Name="PART_ContentHost"
+                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          Margin="0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Define styles -->
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,10,0,8"/>
+            <Setter Property="Foreground" Value="#4D0413"/>
+            <Setter Property="FontFamily" Value="SF Pro"/>
+        </Style>
+
+        <Style x:Key="SubHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,8,0,4"/>
+            <Setter Property="Foreground" Value="#4D0413"/>
+            <Setter Property="FontFamily" Value="SF Pro"/>
+        </Style>
+
+        <Style x:Key="ContentTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="FontFamily" Value="SF Pro"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="16"/>
+        </Style>
+
+
+        <Style x:Key="RadioButtonStyle" TargetType="RadioButton">
+            <Setter Property="Margin" Value="0,2,15,2"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="#333333"/>
+        </Style>
+        <Style x:Key="CheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="#333333"/>
+        </Style>
+
+
+        <Style x:Key="RedCheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="Margin" Value="0,3"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal">
+                            <Border x:Name="checkBoxBorder"
+                            Width="18" 
+                            Height="18" 
+                            CornerRadius="3"
+                            Background="Transparent"
+                            BorderBrush="#c1a8ad"
+                            BorderThickness="1"
+                            VerticalAlignment="Top" 
+                            Margin="0,1,0,0">
+                                <!-- Checkmark -->
+                                <Path x:Name="checkMark" 
+                              Data="M4,8 L8,12 L14,4" 
+                              Stroke="White" 
+                              StrokeThickness="2"
+                              Visibility="Collapsed"
+                              Stretch="Uniform"
+                              Margin="2"/>
+                            </Border>
+                            <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Top"/>
+                        </StackPanel>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <!-- When checked - filled red square with white tick -->
+                                <Setter TargetName="checkBoxBorder" Property="Background" Value="#e41a37"/>
+                                <Setter TargetName="checkBoxBorder" Property="BorderBrush" Value="#e41a37"/>
+                                <Setter TargetName="checkMark" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="False">
+                                <!-- When unchecked - rounded square with dark border -->
+                                <Setter TargetName="checkBoxBorder" Property="Background" Value="Transparent"/>
+                                <Setter TargetName="checkBoxBorder" Property="BorderBrush" Value="#800000"/>
+                                <Setter TargetName="checkMark" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <!-- Hover effect -->
+                                <Setter TargetName="checkBoxBorder" Property="BorderBrush" Value="#a38d91"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Background="White">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+            <StackPanel>
+                <!-- Header -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Spécifications fonctionnelles" FontSize="20" FontWeight="SemiBold" 
+                               Foreground="#591523" VerticalAlignment="Center"/>
+
+                    <ComboBox x:Name="_indexComboBox" Grid.Column="1" Width="120" Height="28" Margin="20,0,10,0"
+                              VerticalAlignment="Bottom" SelectionChanged="_indexComboBox_SelectionChanged"
+                              Foreground="#333333" 
+                              FontSize="12"
+                              Padding="8,0,0,0">
+                        <ComboBox.Template>
+                            <ControlTemplate TargetType="ComboBox">
+                                <Grid>
+                                    <ToggleButton x:Name="ToggleButton"
+                                                  Template="{StaticResource ComboBoxToggleButtonTemplate}"
+                                                  Grid.Column="2"
+                                                  Focusable="False"
+                                                  IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                                  ClickMode="Press"/>
+                                    <ContentPresenter x:Name="ContentSite"
+                                                      Content="{TemplateBinding SelectionBoxItem}"
+                                                      ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                      ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                                      Margin="{TemplateBinding Padding}"
+                                                      HorizontalAlignment="Left"
+                                                      VerticalAlignment="Center"/>
+                                    <TextBox x:Name="PART_EditableTextBox"
+                                             Style="{x:Null}"
+                                             Template="{StaticResource ComboBoxTextBoxTemplate}"
+                                             HorizontalAlignment="Left"
+                                             VerticalAlignment="Center"
+                                             Margin="{TemplateBinding Padding}"
+                                             Focusable="True"
+                                             Background="Transparent"
+                                             Visibility="Hidden"
+                                             IsReadOnly="{TemplateBinding IsReadOnly}"/>
+                                    <Popup x:Name="Popup"
+                                           Placement="Bottom"
+                                           IsOpen="{TemplateBinding IsDropDownOpen}"
+                                           AllowsTransparency="True"
+                                           Focusable="False"
+                                           PopupAnimation="Slide">
+                                        <Border x:Name="DropDownBorder"
+                                                SnapsToDevicePixels="True"
+                                                Background="White"
+                                                BorderThickness="1"
+                                                BorderBrush="#b46a77"
+                                                CornerRadius="4">
+                                            <ScrollViewer x:Name="DropDownScrollViewer"
+                                                          SnapsToDevicePixels="True">
+                                                <ItemsPresenter x:Name="ItemsPresenter"
+                                                               KeyboardNavigation.DirectionalNavigation="Contained"
+                                                               SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                                            </ScrollViewer>
+                                        </Border>
+                                    </Popup>
+                                </Grid>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="DropDownBorder" Property="BorderBrush" Value="#b46a77"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ComboBox.Template>
+                        <ComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ComboBoxItem">
+                                            <Border Padding="10,4" Background="Transparent">
+                                                <ContentPresenter />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsHighlighted" Value="True">
+                                                    <Setter Property="Background" Value="#fee3e5"/>
+                                                    <Setter Property="Foreground" Value="#b46a77"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ComboBox.ItemContainerStyle>
+                        <ComboBoxItem Content="Indice A" IsSelected="True"/>
+                        <ComboBoxItem Content="Indice B"/>
+                        <ComboBoxItem Content="Indice C"/>
+                        <ComboBoxItem Content="Indice D"/>
+                        <ComboBoxItem Content="Indice E"/>
+                    </ComboBox>
+                    
+                </Grid>
+
+                <!-- Combined Site Name, Publisher and Date Section -->
+                <Border   BorderThickness="1" 
+                        Padding="12" Margin="0,0,0,10" CornerRadius="3">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Publisher (Left) -->
+                        <StackPanel Grid.Column="0" HorizontalAlignment="Left">
+                            <TextBlock Text="Éditeur" Style="{StaticResource SubHeaderStyle}" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="_publisherComboBox" Width="160" Height="28"
+                                      FontSize="11" FontWeight="Bold"
+                                      Foreground="#E41A36" SelectionChanged="_publisherComboBox_SelectionChanged"
+                                Padding="10,0,0,0"
+                                      VerticalContentAlignment="Center"
+                                      Margin="0,0,0,5">
+                                <ComboBox.Template>
+                                    <ControlTemplate TargetType="ComboBox">
+                                        <Grid>
+                                            <ToggleButton x:Name="ToggleButton"
+                                                          Template="{StaticResource ComboBoxToggleButtonTemplate}"
+                                                          Grid.Column="2"
+                                                          Focusable="False"
+                                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                                          ClickMode="Press"/>
+                                            <ContentPresenter x:Name="ContentSite"
+                                                              Content="{TemplateBinding SelectionBoxItem}"
+                                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                                              Margin="{TemplateBinding Padding}"
+                                                              HorizontalAlignment="Left"
+                                                              VerticalAlignment="Center"/>
+                                            <TextBox x:Name="PART_EditableTextBox"
+                                                     Style="{x:Null}"
+                                                     Template="{StaticResource ComboBoxTextBoxTemplate}"
+                                                     HorizontalAlignment="Left"
+                                                     VerticalAlignment="Center"
+                                                     Margin="{TemplateBinding Padding}"
+                                                     Focusable="True"
+                                                     Background="Transparent"
+                                                     Visibility="Hidden"
+                                                     IsReadOnly="{TemplateBinding IsReadOnly}"/>
+                                            <Popup x:Name="Popup"
+                                                   Placement="Bottom"
+                                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                                   AllowsTransparency="True"
+                                                   Focusable="False"
+                                                   PopupAnimation="Slide">
+                                                <Border x:Name="DropDownBorder"
+                                                        SnapsToDevicePixels="True"
+                                                        Background="White"
+                                                        BorderThickness="1"
+                                                        BorderBrush="#b46a77"
+                                                        CornerRadius="4">
+                                                    <ScrollViewer x:Name="DropDownScrollViewer"
+                                                                  SnapsToDevicePixels="True">
+                                                        <ItemsPresenter x:Name="ItemsPresenter"
+                                                                       KeyboardNavigation.DirectionalNavigation="Contained"
+                                                                       SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                                                    </ScrollViewer>
+                                                </Border>
+                                            </Popup>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="DropDownBorder" Property="BorderBrush" Value="#b46a77"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ComboBox.Template>
+                                <ComboBox.ItemContainerStyle>
+                                    <Style TargetType="ComboBoxItem">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ComboBoxItem">
+                                                    <Border Padding="10,4" Background="Transparent">
+                                                        <ContentPresenter />
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsHighlighted" Value="True">
+                                                            <Setter Property="Background" Value="#fee3e5"/>
+                                                            <Setter Property="Foreground" Value="#b46a77"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ComboBox.ItemContainerStyle>
+                                <ComboBoxItem Content="Fabrice Benitez"/>
+                                <ComboBoxItem Content="Noa Benitez"/>
+                            </ComboBox>
+
+
+
+                        </StackPanel>
+
+                        <!-- Site Name (Center) -->
+                        <Label x:Name="ProjectNameLabel" 
+       Grid.Column="1" 
+       Content="Nom du Chantier" 
+       FontSize="16" 
+       FontWeight="SemiBold" 
+       Foreground="#E41A36" 
+       VerticalAlignment="Center" 
+       HorizontalAlignment="Center"
+       Margin="0,0,0,0"/>
+                        <!-- Date of Modification (Right) -->
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                            <TextBlock Text="Date de modification" 
+               Style="{StaticResource SubHeaderStyle}" 
+               FontSize="10"
+               Margin="0,0,0,4"/>
+
+                            <Border Background="#FFE5E5" 
+            CornerRadius="11"
+            Padding="2"
+            VerticalAlignment="Center">
+                                <TextBox x:Name="DateTextBox" LostFocus="DateTextBox_LostFocus" Text="dd/mm/yyyy" 
+                 Background="Transparent"
+                 BorderThickness="0"
+                 Width="80" 
+                 Height="20"
+                 FontSize="10" 
+                 Padding="6,2,6,2"
+                 VerticalContentAlignment="Center"
+                                         TextChanged="DateTextBox_TextChanged">
+                                    <TextBox.Style>
+                                        <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="TextBox">
+                                                        <Border x:Name="border" 
+                                        Background="Transparent"
+                                        SnapsToDevicePixels="True">
+                                                            <ScrollViewer x:Name="PART_ContentHost"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  VerticalAlignment="Center"/>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </TextBox.Style>
+                                </TextBox>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Main Content Grid -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left Column -->
+                    <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                        <!-- Document Section -->
+                        <!-- Document Section -->
+                        <Border Background="White" BorderBrush="#E1E8ED" BorderThickness="0" 
+        Padding="12" Margin="0,0,0,10" CornerRadius="3">
+                            <StackPanel>
+                                <TextBlock Text="1- Document communiqué par le maître d'ouvrage" 
+                   Style="{StaticResource SectionHeaderStyle}"/>
+                                <TextBox   x:Name="TextBox5" LostFocus="TextBox_LostFocus" Style="{StaticResource ContentTextBoxStyle}" 
+                 Text="• Plans du rez-de-chaussée et PHASE R+1 PC daté du 22/04/2022
+                                         
+                                         
+• Avis de sécurité du 26/04/2022" TextWrapping="Wrap" AcceptsReturn="True" GotFocus="TextBox_GotFocus"
+                                         >
+                                    <TextBox.Foreground>
+                                        <SolidColorBrush Color="Black" Opacity="0.5"/>
+                                    </TextBox.Foreground>
+                                </TextBox>
+
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Work Program Section -->
+                        <!-- Work Program Section -->
+                        <Border Background="White" BorderBrush="#E1E8ED" BorderThickness="0" 
+        Padding="12" Margin="0,0,0,10" CornerRadius="3">
+                            <StackPanel>
+                                <TextBlock Text="2.2 Programme de travail - Contexte du SSI" 
+                   Style="{StaticResource SectionHeaderStyle}"/>
+                                <TextBox  Name="TextBox3" LostFocus="TextBox_LostFocus" Style="{StaticResource ContentTextBoxStyle}"
+                 Text="Le programme des travaux comprend la création d’un hall d’accueil.
+L’installation initiale d’un SSI de catégorie A, étendu à l’ensemble de l’établissement, est prévue.
+Le concept de sécurité sera conforme au type X." GotFocus="TextBox_GotFocus">
+                                    <TextBox.Foreground>
+                                        <SolidColorBrush Color="Black" Opacity="0.5"/>
+                                    </TextBox.Foreground>
+                                </TextBox>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Regulatory Texts Section -->
+                        <Border Background="White" BorderBrush="#E1E8ED" BorderThickness="0" 
+                                Padding="12" Margin="0,0,0,10" CornerRadius="3">
+                            <StackPanel>
+                                
+
+                                <TextBlock Text="4.3.1 Surveillance centralisée des équipements centraux" 
+           Style="{StaticResource SubHeaderStyle}" Margin="0,10,0,5"/>
+                                <TextBox Name="TextBox2"  LostFocus="TextBox_LostFocus" Style="{StaticResource ContentTextBoxStyle}"
+         Text="La surveillance des équipements centraux est assurée par le personnel désigné par le chef d’établissement." GotFocus="TextBox_GotFocus">
+                                    <TextBox.Foreground>
+                                        <SolidColorBrush Color="Black" Opacity="0.5"/>
+                                    </TextBox.Foreground>
+                                </TextBox>
+
+                                <TextBlock Text="4.3.2 Fonctionnement local" 
+           Style="{StaticResource SubHeaderStyle}" Margin="0,10,0,5"/>
+                                <TextBox  Name="TextBox1" LostFocus="TextBox_LostFocus" Style="{StaticResource ContentTextBoxStyle}"
+         Text="Des tableaux répétiteurs d'exploitation complètent l'exploitation des matériels centraux. Ces équipements sont disposés respectivement:
+
+
+                                         
+                                         
+                                         •1 TRE SDI au RDC" GotFocus="TextBox_GotFocus">
+                                    <TextBox.Foreground>
+                                        <SolidColorBrush Color="Black" Opacity="0.5"/>
+                                    </TextBox.Foreground>
+                                </TextBox>
+                                <TextBlock Text="4.3.3 Fonctionnement à distance" 
+           Style="{StaticResource SubHeaderStyle}" Margin="0,10,0,5"/>
+                                <TextBox Name="newTextBox" Style="{StaticResource ContentTextBoxStyle}" 
+         Height="40"
+         Background="#F8F9FA"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Checked Items Section -->
+                        <Border Background="White" BorderBrush="#E1E8ED" BorderThickness="0" 
+        Padding="12" Margin="0,0,0,10" CornerRadius="3">
+                            <StackPanel>
+                                <CheckBox Name="CheckBox_6_1_3" Content="6.1.3 Indicateur d'action extérieure" IsChecked="False" 
+                  Style="{StaticResource RedCheckBoxStyle}"/>
+                                <CheckBox x:Name="CheckBox_6_1_5" Content="6.1.5 Tableaux Répétiteurs d'Exploitation (TRE)" IsChecked="False" 
+                  Style="{StaticResource RedCheckBoxStyle}"/>
+                                <CheckBox x:Name="CheckBox_6_2_1_3" 
+          Content="6.2.1.13 Diffuseurs d’alarme générale sélective (DAGS)" 
+          IsChecked="False"
+          Style="{StaticResource RedCheckBoxStyle}"
+          Checked="CheckBox_CheckedChanged"
+          Unchecked="CheckBox_CheckedChanged"/>
+
+                                <CheckBox x:Name="CheckBox_6_2_1_14" 
+          Content="6.2.1.14 Diffuseurs visuels d’alarme Fey (DVAF)" 
+          IsChecked="False"
+          Style="{StaticResource RedCheckBoxStyle}"
+          Checked="CheckBox_CheckedChanged"
+          Unchecked="CheckBox_CheckedChanged"/>
+
+
+                                <CheckBox x:Name="CheckBox_6_2_1_15" IsChecked="False" Style="{StaticResource RedCheckBoxStyle}">
+                                    <StackPanel>
+                                        <TextBlock  Text="6.2.1.15 Gestion des sorties de secours" FontSize="11" Foreground="#333333"/>
+                                        <TextBlock Text="(verrouillage électromagnétique)" FontSize="11" Foreground="#666666" 
+                           Margin="0,0,0,0" FontStyle="Italic"/>
+                                    </StackPanel>
+                                </CheckBox>
+
+                                <CheckBox x:Name="CheckBox_6_2_1_16" Content="6.2.1.16 Éclairage de sécurité (allumage des lumières de sortie de secours)" IsChecked="False" 
+                  Style="{StaticResource RedCheckBoxStyle}"/>
+                                <CheckBox x:Name="CheckBox_6_2_1_17" Content="6.2.1.17 Arrêt technique lié à la fonction d’évacuation" IsChecked="False" 
+                  Style="{StaticResource RedCheckBoxStyle}"/>
+
+                                <!-- Main checkbox (controls enable/disable of others) -->
+                               
+
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+
+                    <!-- Right Column -->
+                    <StackPanel Grid.Column="1" Margin="15,0,0,0">
+                        <!-- Presentation Section -->
+                        <!-- Presentation Section -->
+                        <Border Background="White" BorderBrush="#E1E8ED" BorderThickness="0" 
+        Padding="12" Margin="0,0,0,10" CornerRadius="3">
+                            <StackPanel>
+                                <TextBlock Text="2.1 Présentation de l'établissement" 
+                   Style="{StaticResource SectionHeaderStyle}"/>
+                                <TextBox Name="TextBox4"  LostFocus="TextBox_LostFocus" Style="{StaticResource ContentTextBoxStyle}"
+                 Text="L'établissement &quot;xxxx&quot; se compose d'un bâtiment distribué sur 3 niveaux dont un sous-sol. Il comprend des chambres et divers locaux." GotFocus="TextBox_GotFocus">
+                                    <TextBox.Foreground>
+                                        <SolidColorBrush Color="Black" Opacity="0.5"/>
+                                    </TextBox.Foreground>
+                                </TextBox>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Classification Section -->
+                        <Border Background="White" BorderBrush="#E1E8ED" BorderThickness="0" 
+        Padding="12" Margin="0,0,0,10" CornerRadius="3">
+                            <StackPanel>
+                                <TextBlock Text="2.3 Classement de l'établissement" 
+                   Style="{StaticResource SectionHeaderStyle}"/>
+
+                                <!-- First Row - Activities -->
+                                <Grid Margin="0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Main Activity -->
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Activité principale :" 
+                           Style="{StaticResource SubHeaderStyle}" 
+                           FontSize="11"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="TypeTextBlock1" Text="J" 
+                               FontSize="14" 
+                               Foreground="#E41A36"
+                               FontWeight="SemiBold"/>
+                                           
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- Secondary Activity -->
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="Activité secondaire :" 
+                           Style="{StaticResource SubHeaderStyle}" 
+                           FontSize="11"/>
+                                        <CheckBox x:Name="SansObjetCheckBox"
+          Style="{StaticResource RedCheckBoxStyle}"
+          Foreground="#E41A36"
+          IsChecked="False"
+          Margin="0,2">
+                                            <CheckBox.Content>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBox x:Name="SansObjetTextBox"
+         Text=""
+         Width="120"
+         Margin="5,0,0,0"
+         VerticalAlignment="Center">
+                                                        <TextBox.Style>
+                                                            <Style TargetType="TextBox" BasedOn="{StaticResource NumericContentTextBoxStyle}">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsChecked, ElementName=SansObjetCheckBox}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBox.Style>
+                                                    </TextBox>
+
+                                                </StackPanel>
+                                            </CheckBox.Content>
+                                        </CheckBox>
+
+
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Second Row - Category -->
+                                <Grid Margin="0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Catégorie Section -->
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Catégorie :" 
+                   Style="{StaticResource SubHeaderStyle}" 
+                   FontSize="11"/>
+                                        <TextBlock x:Name="CategoryTextBlock" 
+                   Text="4ème" 
+                   FontWeight="SemiBold" 
+                   FontSize="14" 
+                   Foreground="#E41A36"
+                   Margin="0,2"/>
+                                    </StackPanel>
+
+                                    <!-- Locaux à sommeil Section with Checkbox -->
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="locaux à sommeil :" 
+                   Style="{StaticResource SubHeaderStyle}" 
+                   FontSize="11"/>
+
+                                        <CheckBox x:Name="LocauxSommeilCheckBox"
+          Style="{StaticResource RedCheckBoxStyle}"
+          Foreground="#E41A36"
+          IsChecked="False"
+          Margin="0,2">
+                                            <CheckBox.Content>
+                                                <TextBlock x:Name="TypeTextBlock2" 
+                   Text=" avec locaux à sommeil" 
+                   FontSize="11" 
+                   Foreground="#E41A36">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsChecked, ElementName=LocauxSommeilCheckBox}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </CheckBox.Content>
+                                        </CheckBox>
+
+                                    </StackPanel>
+                                </Grid>
+
+
+                            </StackPanel>
+                        </Border>
+                        <!-- Technical Instructions Section -->
+
+                        <!-- Section Catégorie SSI -->
+                        <Border Background="White" BorderBrush="#E1E8ED" BorderThickness="0" 
+        Padding="12" Margin="0,0,0,10" CornerRadius="3">
+                            <StackPanel>
+                                <TextBlock Text="4.4 Catégorie SSI" Style="{StaticResource SectionHeaderStyle}"/>
+                                <TextBlock Text="Catégorie SSI :" Style="{StaticResource SubHeaderStyle}" FontSize="11"/>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,10">
+                                    <!-- Remove IsChecked="True" from XAML -->
+                                    <RadioButton x:Name="SSI_A" Content="A" IsChecked="false" Style="{StaticResource RadioButtonStyle}" 
+                 GroupName="SSICategory" Checked="SSICategory_Checked"/>
+                                    <RadioButton x:Name="SSI_B" Content="B" Style="{StaticResource RadioButtonStyle}" 
+                 GroupName="SSICategory" Checked="SSICategory_Checked"/>
+                                    <RadioButton x:Name="SSI_C" Content="C" Style="{StaticResource RadioButtonStyle}" 
+                 GroupName="SSICategory" Checked="SSICategory_Checked"/>
+                                    <RadioButton x:Name="SSI_D" Content="D" Style="{StaticResource RadioButtonStyle}" 
+                 GroupName="SSICategory" Checked="SSICategory_Checked"/>
+                                    <RadioButton x:Name="SSI_E" Content="E" Style="{StaticResource RadioButtonStyle}" 
+                 GroupName="SSICategory" Checked="SSICategory_Checked"/>
+                                </StackPanel>
+
+                                <!-- Zone Type radio buttons remain the same -->
+
+                                <TextBlock Text="Type d'équipement des zones :" Style="{StaticResource SubHeaderStyle}" FontSize="11"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,5">
+                                    <RadioButton x:Name="ZoneType_1" Content="1" IsEnabled="True"  Style="{StaticResource RadioButtonStyle}" GroupName="ZoneType" Checked="ZoneType_Checked"/>
+                                    <RadioButton x:Name="ZoneType_2" Content="2a" IsEnabled="True" Style="{StaticResource RadioButtonStyle}" GroupName="ZoneType" Checked="ZoneType_Checked"/>
+                                    <RadioButton x:Name="ZoneType_5" Content="2b" IsEnabled="True" Style="{StaticResource RadioButtonStyle}" GroupName="ZoneType" Checked="ZoneType_Checked"/>
+                                    <RadioButton x:Name="ZoneType_3" Content="3" IsEnabled="True" Style="{StaticResource RadioButtonStyle}" GroupName="ZoneType" Checked="ZoneType_Checked"/>
+                                    <RadioButton x:Name="ZoneType_4" Content="4" IsEnabled="True" Style="{StaticResource RadioButtonStyle}" GroupName="ZoneType" Checked="ZoneType_Checked"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section Définition spécifique -->
+                        <Border Background="White" BorderBrush="#E1E8ED" BorderThickness="0" 
+        Padding="12" Margin="0,0,0,10" CornerRadius="3">
+                            <StackPanel>
+                                <TextBlock Text="5.2 Définition spécifique" Style="{StaticResource SectionHeaderStyle}"/>
+
+                                <!-- 15 Zones de détection automatique (ZDA) -->
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,2">
+                                    <TextBox Name="NumericTextBox1" 
+             Text="" 
+             Style="{StaticResource NumericContentTextBoxStyle}"
+             
+             Width="30"
+             MaxHeight="20"
+             Margin="0,0,5,0"
+             BorderThickness="0"
+             GotFocus="TextBox_GotFocus"
+                                             TextChanged="NumericTextBox_TextChanged">
+                                        <TextBox.Foreground>
+                                            <SolidColorBrush Color="#d96a7b" Opacity="0.5"/>
+                                        </TextBox.Foreground>
+                                    </TextBox>
+                                    <TextBlock Text="Zones de détection automatique (ZDA)" 
+               Style="{StaticResource ContentTextStyle}"/>
+                                </StackPanel>
+
+                                <!-- 5 Zones de déclenchement manuel (ZDM) -->
+                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <TextBox Name="NumericTextBox2" 
+             Text="" 
+             Style="{StaticResource NumericContentTextBoxStyle}"
+             
+             Width="30"
+             Margin="0,0,5,0"
+             BorderThickness="0"
+                                             TextChanged="NumericTextBox_TextChanged"
+                                             
+             GotFocus="TextBox_GotFocus">
+                                        <TextBox.Foreground>
+                                            <SolidColorBrush Color="#d96a7b" Opacity="0.5"/>
+                                        </TextBox.Foreground>
+                                    </TextBox>
+                                    <TextBlock Text="Zones de déclenchement manuel (ZDM)" 
+               Style="{StaticResource ContentTextStyle}"/>
+                                </StackPanel>
+
+                                <!-- 1 Zones de diffusion d'alarme (ZDA) -->
+                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <TextBox Name="NumericTextBox3" 
+             Text="" 
+             Style="{StaticResource NumericContentTextBoxStyle}"
+             
+             Width="30"
+             Margin="0,0,5,0"
+                                             TextChanged="NumericTextBox_TextChanged"
+                                            
+             BorderThickness="0"
+             GotFocus="TextBox_GotFocus">
+                                        <TextBox.Foreground>
+                                            <SolidColorBrush Color="#d96a7b" Opacity="0.5"/>
+                                        </TextBox.Foreground>
+                                    </TextBox>
+                                    <TextBlock Text="Zones de diffusion d'alarme (ZA)" 
+               Style="{StaticResource ContentTextStyle}"/>
+                                </StackPanel>
+
+                                <!-- 6 Zones de compartimentage (ZC) -->
+                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <TextBox Name="NumericTextBox4" 
+             Text="" 
+                                             TextChanged="NumericTextBox_TextChanged"
+             Style="{StaticResource NumericContentTextBoxStyle}"
+                                             
+             
+             Width="30"
+             Margin="0,0,5,0"
+             BorderThickness="0"
+             GotFocus="TextBox_GotFocus">
+                                        <TextBox.Foreground>
+                                            <SolidColorBrush Color="#d96a7b" Opacity="0.5"/>
+                                        </TextBox.Foreground>
+                                    </TextBox>
+                                    <TextBlock Text="Zones de compartimentage (ZC)" 
+               Style="{StaticResource ContentTextStyle}"/>
+                                </StackPanel>
+
+                                <!-- 2 Zones d'extraction de fumées (ZEF) -->
+                                <StackPanel Orientation="Horizontal" Margin="0,2,0,8">
+                                    <TextBox x:Name="NumericTextBox5" 
+                                             TextChanged="NumericTextBox_TextChanged"
+                                             
+             Text="" 
+             Style="{StaticResource NumericContentTextBoxStyle}"
+             
+             Width="30"
+             Margin="0,0,5,0"
+             BorderThickness="0"
+             GotFocus="TextBox_GotFocus">
+                                        <TextBox.Foreground>
+                                            <SolidColorBrush Color="#d96a7b" Opacity="0.5"/>
+                                        </TextBox.Foreground>
+                                    </TextBox>
+                                    <TextBlock Text="Zones d'extraction de fumées (ZF)" 
+               Style="{StaticResource ContentTextStyle}"/>
+                                </StackPanel>
+
+                                <CheckBox x:Name="MainCompartmentCheckBox" Content="Fonction de compartimentage" IsChecked="False" 
+          Style="{StaticResource RedCheckBoxStyle}" Margin="0,8,0,5" FontWeight="Bold"
+          Checked="MainCompartmentCheckBox_Changed" Unchecked="MainCompartmentCheckBox_Changed"/>
+
+                                <CheckBox x:Name="CheckBox_6_2_1_18" IsEnabled="True"
+         
+          Style="{StaticResource RedCheckBoxStyle}" Margin="20,0,0,0" Visibility="Collapsed">
+
+                                    <CheckBox.Content>
+                                        <TextBox Name="TextBox_6_2_1_18"
+                 Text="6.2.1.18 Scénarios"
+                 LostFocus="TextBox_LostFocus"
+                 GotFocus="TextBox_GotFocus"
+                 
+                 BorderThickness="0"
+                 Background="Transparent"
+                 Padding="0"
+                 FontWeight="Normal"
+                 VerticalAlignment="Center"
+                 HorizontalAlignment="Left"
+                 Width="Auto"
+                                                 Height="20">
+
+                                        </TextBox>
+                                    </CheckBox.Content>
+                                </CheckBox>
+
+                                <CheckBox x:Name="CheckBox_6_2_1_19" IsEnabled="True"
+         
+          Style="{StaticResource RedCheckBoxStyle}" Margin="20,0,0,0" Visibility="Collapsed">
+                                    <CheckBox.Content>
+                                        <TextBox Name="TextBox_6_2_1_19"
+                 Text="6.2.1.19 Portes à fermeture automatique"
+                 LostFocus="TextBox_LostFocus"
+                 GotFocus="TextBox_GotFocus"
+                 BorderThickness="0"
+                 Background="Transparent"
+                 Padding="0"
+                 FontWeight="Normal"
+                 VerticalAlignment="Center"
+                 HorizontalAlignment="Left"
+                 Width="Auto"
+                 Height="20"/>
+                                    </CheckBox.Content>
+                                </CheckBox>
+
+                                <CheckBox x:Name="CheckBox_6_2_1_20" IsEnabled="True"
+         
+          Style="{StaticResource RedCheckBoxStyle}" Margin="20,0,0,0" Visibility="Collapsed">
+                                    <CheckBox.Content>
+                                        <TextBox Name="TextBox_6_2_1_20"
+                 Text="6.2.1.20 Clapets coupe-feu sur les systèmes de ventilation (CCF)"
+                 LostFocus="TextBox_LostFocus"
+                 GotFocus="TextBox_GotFocus"
+                 BorderThickness="0"
+                 Background="Transparent"
+                 Padding="0"
+                 FontWeight="Normal"
+                 VerticalAlignment="Center"
+                 HorizontalAlignment="Left"
+                 Width="Auto"
+                 Height="20"/>
+                                    </CheckBox.Content>
+                                </CheckBox>
+
+                                <CheckBox x:Name="CheckBox_6_2_1_21" IsEnabled="True"
+          
+          Style="{StaticResource RedCheckBoxStyle}" Margin="20,0,0,0" Visibility="Collapsed">
+                                    <CheckBox.Content>
+                                        <TextBox Name="TextBox_6_2_1_21"
+                 Text="6.2.1.21 Réarmement du DAS"
+                 LostFocus="TextBox_LostFocus"
+                 GotFocus="TextBox_GotFocus"
+                 BorderThickness="0"
+                 Background="Transparent"
+                 Padding="0"
+                 FontWeight="Normal"
+                 VerticalAlignment="Center"
+                 HorizontalAlignment="Left"
+                 Width="Auto"
+                 Height="20"/>
+                                    </CheckBox.Content>
+                                </CheckBox>
+
+                                <CheckBox x:Name="CheckBox_6_2_1_22" IsEnabled="True"
+     
+          Style="{StaticResource RedCheckBoxStyle}" Margin="20,0,0,0" Visibility="Collapsed">
+                                    <CheckBox.Content>
+                                        <TextBox Name="TextBox_6_2_1_22"
+                 Text="6.2.1.22 Non-arrêt des cabines d'ascenseur"
+                 LostFocus="TextBox_LostFocus"
+                 GotFocus="TextBox_GotFocus"
+                 BorderThickness="0"
+                 Background="Transparent"
+                 Padding="0"
+                 FontWeight="Normal"
+                 VerticalAlignment="Center"
+                 HorizontalAlignment="Left"
+                 Width="Auto"
+                 Height="20"/>
+                                    </CheckBox.Content>
+                                </CheckBox>
+
+                                <CheckBox x:Name="CheckBox_6_2_1_23" IsEnabled="True"
+           
+          Style="{StaticResource RedCheckBoxStyle}" Margin="20,0,0,0" Visibility="Collapsed">
+                                    <CheckBox.Content>
+                                        <TextBox Name="TextBox_6_2_1_23"
+                 Text="6.2.1.23 Arrêt technique lié à la fonction de compartimentage"
+                 LostFocus="TextBox_LostFocus"
+                 GotFocus="TextBox_GotFocus"
+                 BorderThickness="0"
+                 Background="Transparent"
+                 Padding="0"
+                 FontWeight="Normal"
+                 VerticalAlignment="Center"
+                 HorizontalAlignment="Left"
+                 Width="Auto"
+                 Height="20"/>
+                                    </CheckBox.Content>
+                                </CheckBox>
+                                <CheckBox x:Name="MainDesenfumageCheckBox" 
+Content="Fonction DESENFUMAGE" 
+IsChecked="False" 
+Style="{StaticResource RedCheckBoxStyle}"
+Margin="0,15,0,8" 
+FontWeight="Bold"
+Checked="MainDesenfumageCheckBox_Changed" 
+Unchecked="MainDesenfumageCheckBox_Changed"/>
+
+                                <!-- Sub-checkboxes (bound to main checkbox's IsChecked) -->
+                                <CheckBox x:Name="CheckBox_6_2_1_25" 
+IsEnabled="True"
+         
+Style="{StaticResource RedCheckBoxStyle}"
+Margin="20,0,0,0" Visibility="Collapsed">
+                                    <CheckBox.Content>
+                                        <TextBox Name="TextBox_6_2_1_25"
+       Text="6.2.1.25 Volets et ouvrants de désenfumage"
+       LostFocus="TextBox_LostFocus"
+       GotFocus="TextBox_GotFocus"
+       BorderThickness="0"
+       Background="Transparent"
+       Padding="0"
+       FontWeight="Normal"
+       VerticalAlignment="Center"
+       HorizontalAlignment="Left"
+       Width="Auto"
+       Height="20"/>
+                                    </CheckBox.Content>
+                                </CheckBox>
+
+                                <CheckBox x:Name="CheckBox_6_2_1_26" 
+IsEnabled="True"
+         
+Style="{StaticResource RedCheckBoxStyle}"
+Margin="20,0,0,0" Visibility="Collapsed">
+                                    <CheckBox.Content>
+                                        <TextBox Name="TextBox_6_2_1_26"
+       Text="6.2.1.26 Dispositif d’évacuation naturelle de fumées et de chaleur (DENFC)"
+       LostFocus="TextBox_LostFocus"
+       GotFocus="TextBox_GotFocus"
+       BorderThickness="0"
+       Background="Transparent"
+       Padding="0"
+       FontWeight="Normal"
+       VerticalAlignment="Center"
+       HorizontalAlignment="Left"
+       Width="Auto"
+       Height="20"/>
+                                    </CheckBox.Content>
+                                </CheckBox>
+
+                                <CheckBox x:Name="CheckBox_6_2_1_29" 
+IsEnabled="True"
+
+Style="{StaticResource RedCheckBoxStyle}"
+Margin="20,0,0,0" Visibility="Collapsed">
+                                    <CheckBox.Content>
+                                        <TextBox Name="TextBox_6_2_1_29"
+       Text="6.2.1.29 Ventilateurs et coffrets de relayage"
+       LostFocus="TextBox_LostFocus"
+       GotFocus="TextBox_GotFocus"
+       BorderThickness="0"
+       Background="Transparent"
+       Padding="0"
+       FontWeight="Normal"
+       VerticalAlignment="Center"
+       HorizontalAlignment="Left"
+       Width="Auto"
+       Height="20"/>
+                                    </CheckBox.Content>
+                                </CheckBox>
+
+                                <CheckBox x:Name="CheckBox_6_2_1_30" 
+IsEnabled="True"
+  
+Style="{StaticResource RedCheckBoxStyle}"
+Margin="20,0,0,0" Visibility="Collapsed">
+                                    <CheckBox.Content>
+                                        <TextBox Name="TextBox_6_2_1_30"
+       Text="6.2.1.30 Arrêt des ventilateurs (arrêt pompier)"
+       LostFocus="TextBox_LostFocus"
+       GotFocus="TextBox_GotFocus"
+       BorderThickness="0"
+       Background="Transparent"
+       Padding="0"
+       FontWeight="Normal"
+       VerticalAlignment="Center"
+       HorizontalAlignment="Left"
+       Width="Auto"
+       Height="20"/>
+                                    </CheckBox.Content>
+                                </CheckBox>
+
+
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+                <Border Background="White" BorderThickness="0" Padding="20,10" Margin="0,20,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <!-- Print Button -->
+                        <Button Style="{StaticResource ActionButtonStyle}" Margin="0,0,10,0"
+                Background="#FFE4E4" BorderBrush="#FFE4E4">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"
+                      Fill="#E62B44" Stretch="Uniform" Width="16" Height="16" Margin="0,0,5,0"/>
+                                <TextBlock Text="Imprimer" Foreground="#E62B44" FontSize="12" FontWeight="Medium"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Create CCF Button -->
+                        <Button Style="{StaticResource ActionButtonStyle}" Margin="0,0,10,0" 
+                Background="#E41A36" BorderBrush="#E41A36" Click="Create_Click">
+                            <TextBlock Text="Créer mon CCF" Foreground="White" FontSize="12" FontWeight="Medium"/>
+                        </Button>
+
+                        <!-- Open Document Button -->
+                        <Button Style="{StaticResource ActionButtonStyle}" 
+        Background="#FFE4E4" BorderBrush="#FFE4E4"
+        Click="OpenDocument_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
+              Fill="#E62B44" Stretch="Uniform" Width="16" Height="16" Margin="0,0,5,0"/>
+                                <TextBlock Text="Ouvrir le document" Foreground="#E62B44" FontSize="12" FontWeight="Medium"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

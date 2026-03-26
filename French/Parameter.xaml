@@ -1,0 +1,334 @@
+<UserControl x:Class="French.Parameter"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:French"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             Background="White">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" 
+                   Text="Paramètres" 
+                   FontSize="24" 
+                   FontWeight="Bold" 
+                   Foreground="#333333"
+                   Margin="20,20,20,15"/>
+
+        <!-- Tab Navigation -->
+        <StackPanel Grid.Row="1" 
+                    Orientation="Horizontal" 
+                    Margin="20,0,20,20">
+
+            <Button Name="GeneralTab"
+                    Content="Général" 
+                    Background="Transparent"
+                    Foreground="#E53E3E"
+                    BorderBrush="#E53E3E"
+                    BorderThickness="0,0,0,2"
+                    Padding="0,8,15,8"
+                    Margin="0,0,20,0"
+                    FontWeight="SemiBold"
+                    Cursor="Hand">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                        VerticalAlignment="Center"
+                                                        Margin="{TemplateBinding Padding}"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button Name="MiseEnPageTab"
+                    Content="Mise en page" 
+                    Background="Transparent"
+                    Foreground="#666666"
+                    BorderThickness="0"
+                    Padding="0,8,15,8"
+                    Margin="0,0,20,0"
+                    Cursor="Hand">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                        VerticalAlignment="Center"
+                                                        Margin="{TemplateBinding Padding}"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button Name="EnterpriseTab"
+                    Content="Enterprise" 
+                    Background="Transparent"
+                    Foreground="#666666"
+                    BorderThickness="0"
+                    Padding="0,8,15,8"
+                    Margin="0,0,20,0"
+                    Cursor="Hand">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                        VerticalAlignment="Center"
+                                                        Margin="{TemplateBinding Padding}"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button Name="FichiersTypesTab"
+                    Content="Fichiers types" 
+                    Background="Transparent"
+                    Foreground="#666666"
+                    BorderThickness="0"
+                    Padding="0,8,15,8"
+                    Margin="0,0,20,0"
+                    Cursor="Hand">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                        VerticalAlignment="Center"
+                                                        Margin="{TemplateBinding Padding}"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button Name="CCFTab"
+                    Content="CCF" 
+                    Background="Transparent"
+                    Foreground="#666666"
+                    BorderThickness="0"
+                    Padding="0,8,15,8"
+                    Cursor="Hand" Click="CCFTab_Click">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                        VerticalAlignment="Center"
+                                                        Margin="{TemplateBinding Padding}"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </StackPanel>
+
+        <!-- Content Area -->
+        <Grid Grid.Row="2" Margin="20,0,20,20">
+            <StackPanel>
+                <!-- Directory Selection Section -->
+                <TextBlock Text="Sélectionner votre répertoire d'affaires"
+                          FontSize="12"
+                          Foreground="#666666"
+                          Margin="0,0,0,8"/>
+
+                <Button Name="RepertoireButton"
+                        Content="Répertoire"
+                        Background="#E53E3E"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Padding="25,12,25,12"
+                        FontWeight="SemiBold"
+                        Cursor="Hand"
+                        HorizontalAlignment="Left"
+                        Margin="0,0,0,15" Click="RepertoireButton_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="20">
+                                            <ContentPresenter HorizontalAlignment="Center" 
+                                                            VerticalAlignment="Center"
+                                                            Margin="{TemplateBinding Padding}"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#D53030"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <!-- Directory Selection Section -->
+                <TextBlock Text="Sélectionnez votre répertoire racine"
+           FontSize="12"
+           Foreground="#666666"
+           Margin="0,0,0,8"/>
+
+                <Button Name="RootButton"
+         Content="Répertoire"
+         Background="#E53E3E"
+         Foreground="White"
+         BorderThickness="0"
+         Padding="25,12,25,12"
+         FontWeight="SemiBold"
+         Cursor="Hand"
+         HorizontalAlignment="Left"
+         Margin="0,0,0,15" Click="RootButton_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                 CornerRadius="20">
+                                            <ContentPresenter HorizontalAlignment="Center" 
+                                             VerticalAlignment="Center"
+                                             Margin="{TemplateBinding Padding}"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#D53030"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <!-- Directory Selection Section -->
+                <TextBlock Text="Sélectionner pour le dossier Modèle"
+  FontSize="12"
+  Foreground="#666666"
+  Margin="0,0,0,8"/>
+
+                <Button Name="TemplateButton"
+Content="Répertoire"
+Background="#E53E3E"
+Foreground="White"
+BorderThickness="0"
+Padding="25,12,25,12"
+FontWeight="SemiBold"
+Cursor="Hand"
+HorizontalAlignment="Left"
+Margin="0,0,0,15"
+IsEnabled="False"
+Click="TemplateButton_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="20">
+                                            <ContentPresenter HorizontalAlignment="Center" 
+                                    VerticalAlignment="Center"
+                                    Margin="{TemplateBinding Padding}"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#D53030"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <!-- Printer Selection Section --><!--
+                <TextBlock Text="Sélectionner votre imprimante"
+                          FontSize="12"
+                          Foreground="#666666"
+                          Margin="0,5,0,8"/>
+
+                <Button Name="ImprimanteButton"
+                        Content="Imprimante"
+                        Background="#E53E3E"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Padding="25,12,25,12"
+                        FontWeight="SemiBold"
+                        Cursor="Hand"
+                        HorizontalAlignment="Left">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="20">
+                                            <ContentPresenter HorizontalAlignment="Center" 
+                                                            VerticalAlignment="Center"
+                                                            Margin="{TemplateBinding Padding}"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#D53030"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>-->
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>
